@@ -79,7 +79,7 @@ function renderRoute(moveFocus = false) {
   app.replaceChildren();
   if (route === "game" && games.has(id)) {
     if (round?.gameId !== id || result) prepareRound(id, difficulty);
-    renderHud(app, { round, game: games.get(id), t, lang, promptState, advance });
+    renderHud(app, { round, game: games.get(id), t, lang, promptState, advance, home: () => setHash("home") });
   } else if (route === "results" && result) {
     renderResults(app, {
       t, result,

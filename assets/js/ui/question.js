@@ -16,11 +16,30 @@ export function button(text, action, className = "button") {
 
 export function renderOptions(el, labels, ctx, values = labels, randomize = true) {
   const options = element("div", { className: "options" });
+  options.setAttribute("role", "radiogroup");
   const indexes = labels.map((_, index) => index);
+  const buttons = [];
+  let selected;
+
   for (const index of (randomize ? shuffle(indexes, ctx.optionSeed) : indexes)) {
-    options.append(button(labels[index], () => ctx.submit(values[index]), "button option"));
+    const choice = button(labels[index], () => {
+      selected = index;
+      for (const other of buttons) other.setAttribute("aria-pressed", String(other === choice));
+      send.disabled = false;
+    }, "button option");
+    choice.setAttribute("aria-pressed", "false");
+    buttons.push(choice);
+    options.append(choice);
   }
   el.append(options);
+
+  const send = button(ctx.t("hud.submit"), () => {
+    if (selected !== undefined) ctx.submit(values[selected]);
+  }, "button primary send");
+  send.disabled = true;
+  const actions = element("div", { className: "actions" });
+  actions.append(send);
+  el.append(actions);
 }
 
 export function renderInput(el, ctx, label = ctx.t("hud.input"), hint) {

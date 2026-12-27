@@ -159,6 +159,12 @@ button, a { touch-action: manipulation; }
 }
 .button.primary:not(:disabled):hover, .button[aria-pressed="true"]:hover { background: var(--forest-deep); }
 .button:disabled { background: var(--surface-2); color: var(--muted); border-color: var(--line); cursor: default; }
+.back {
+  align-self: start; min-height: 2.25rem; margin-bottom: var(--s4);
+  padding: .3rem .8rem .3rem .6rem; font-size: .92rem;
+  color: var(--muted); background: transparent; border-color: transparent;
+}
+.back:not(:disabled):hover { color: var(--ink); background: var(--surface-2); border-color: var(--line); }
 
 main { padding-block: clamp(var(--s6), 5vw, var(--s8)); }
 
@@ -241,7 +247,7 @@ main > .panel { max-width: 46rem; margin-top: var(--s4); }
   padding: var(--s3) var(--s4); border-radius: var(--radius-sm);
 }
 dt { color: var(--muted); font-size: .9rem; font-weight: 600; }
-dd { margin: 0; margin-top: .15rem; font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 4.5vw, 1.5rem); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+dd { margin: 0; margin-top: .15rem; font-family: var(--display); font-weight: 600; font-size: 1.25rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 
 /* versículo tratado como escritura — elemento assinatura */
 blockquote {

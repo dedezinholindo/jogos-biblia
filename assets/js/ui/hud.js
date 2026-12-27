@@ -2,8 +2,9 @@ import * as engine from "../engine/game-engine.js";
 import { getBooks } from "../engine/loader.js";
 import { button, element } from "./question.js";
 
-export function renderHud(el, { round, game, t, lang, promptState, advance }) {
+export function renderHud(el, { round, game, t, lang, promptState, advance, home }) {
   const item = engine.currentItem();
+  if (home) el.append(button(`\u2190 ${t("hud.menu")}`, home, "button back"));
   const heading = element("h1", { text: t(game.nameKey) });
   el.append(heading);
   if (!item) {
