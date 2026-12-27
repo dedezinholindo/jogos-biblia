@@ -19,7 +19,8 @@ export function renderHome(el, { t, lang, difficulty, games, chooseDifficulty, p
   const grid = element("div", { className: "grid" });
   for (const game of games) {
     const card = element("article", { className: "card" });
-    const icon = element("span", { className: "game-icon", text: game.icon });
+    const icon = element("span", { className: "game-icon" });
+    icon.dataset.game = game.id;
     icon.setAttribute("aria-hidden", "true");
     const best = getBestScore(game.id, difficulty, lang);
     const playButton = button(t("home.play"), () => play(game.id), "button primary");
