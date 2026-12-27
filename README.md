@@ -42,5 +42,6 @@ Passo a passo completo (incluindo o download dos corpora) em
 
 ## Publicação
 
-Qualquer `push` na branch `main` publica o app no GitHub Pages pela ação em
-`.github/workflows/deploy.yml`.
+Publicado via GitHub Pages direto da branch `main` (Settings → Pages → Deploy from
+a branch → `main` / `/root`). Como `index.html` está na raiz, cada `push` na `main`
+atualiza o site automaticamente.
