@@ -4,7 +4,12 @@
 - **Bíblia Portuguesa Mundial (BPM)** — edição em português derivada de Almeida, em domínio público (eBible.org).
 - Todo texto bíblico é extraído automaticamente desses corpora de domínio público; a NVI e a NIV nunca são embutidas no aplicativo.
 
-A proveniência completa está em [Fontes dos versículos](data/bible/SOURCES.md).
+## Tipografia · Typography
+
+- **Fraunces** — tipo de display usado nos títulos e versículos. Licenciada sob a SIL Open Font License 1.1 (© The Fraunces Project Authors). Hospedada no próprio repositório, sem CDN; a licença acompanha em [assets/fonts/OFL.txt](assets/fonts/OFL.txt).
+- O texto corrido usa a fonte do sistema (sem download externo).
+
+A proveniência completa dos versículos está em [Fontes dos versículos](data/bible/SOURCES.md).
 
 ## English
 
