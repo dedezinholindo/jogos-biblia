@@ -1,0 +1,9 @@
+# Corpora de domínio público (baixados por tools/README.md, não versionados)
+tools/corpus/
+
+# Node
+node_modules/
+
+# SO
+Thumbs.db
+.DS_Store

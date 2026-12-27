@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #242b22;
+  background: #f7f5ed;
+  --paper: #fffef9;
+  --green: #27513d;
+  --green-dark: #193d2e;
+  --muted: #4e584c;
+  --line: #cccfc0;
+  --soft: #e9eddf;
+  --focus: #985620;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 16rem; line-height: 1.5; }
+h1, h2, h3, p, dl, ol, blockquote { margin: 0; }
+h1, h2, h3 { line-height: 1.2; overflow-wrap: anywhere; }
+h1 { font-family: Georgia, serif; font-size: clamp(2rem, 6vw, 3.5rem); }
+h2 { font-size: 1.35rem; }
+a { color: var(--green-dark); }
+button, input { font: inherit; }
+button, a { touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.wrap { width: min(100% - 2rem, 65rem); margin-inline: auto; }
+.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.topbar, .top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.topbar { min-height: 4rem; justify-content: space-between; padding-block: .5rem; }
+.brand { font-size: 1.1rem; font-weight: 750; text-decoration: none; }
+.top-actions a { text-underline-offset: .22em; }
+#language, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .5rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--paper);
+  color: var(--green-dark);
+  font-weight: 650;
+  cursor: pointer;
+}
+#language:hover, .button:not(:disabled):hover { background: var(--soft); }
+.button.primary, .button[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
+.button.primary:not(:disabled):hover, .button[aria-pressed="true"]:hover { background: var(--green-dark); }
+.button:disabled { opacity: .72; cursor: default; }
+
+main { padding-block: clamp(1.75rem, 5vw, 3rem); }
+.intro { padding: clamp(1.15rem, 4vw, 2.65rem); background: var(--soft); border-radius: 1rem; }
+.intro p { margin-top: .6rem; color: var(--muted); font-size: 1.15rem; }
+.difficulty { border: 0; padding: 0; margin: 1.5rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.difficulty legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-weight: 700; }
+.grid { margin-top: .9rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.card, .panel { border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); padding: clamp(1rem, 3vw, 1.65rem); }
+.card { display: grid; align-content: start; grid-template-rows: auto auto 1fr auto auto; gap: .65rem; cursor: pointer; }
+.card:hover { border-color: var(--green); }
+.card .button { justify-self: start; }
+.description, .best, .footer { color: var(--muted); }
+.game-icon { font-size: 1.6rem; }
+.best { font-size: .95rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: .55rem; margin-block: 1rem; }
+.stats > div { background: var(--soft); padding: .55rem .8rem; border-radius: .55rem; }
+dt { color: var(--muted); font-size: .85rem; }
+dd { margin: 0; font-weight: 750; }
+h1 + p { margin-top: 1rem; }
+main > .panel { max-width: 48rem; }
+.panel h2 + blockquote, .clues { margin-top: .9rem; }
+blockquote { border-inline-start: 4px solid var(--green); padding: .65rem .9rem; background: #f2f2e9; font-family: Georgia, serif; font-size: 1.2rem; }
+.options, .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.option { flex: 1 1 12rem; }
+.clues { padding-inline-start: 1.6rem; margin-bottom: .8rem; }
+.clues li + li { margin-top: .35rem; }
+.answer-form { display: grid; gap: .4rem; margin-top: 1rem; }
+.answer-form label { font-weight: 650; }
+.answer-form small { color: var(--muted); }
+.input-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.input-row input { min-height: 2.75rem; flex: 1 1 14rem; min-width: 0; max-width: 100%; border: 1px solid var(--line); border-radius: .6rem; padding: .5rem .7rem; }
+.feedback { margin-top: 1rem; padding: .85rem 1rem; border-radius: .6rem; }
+.feedback p { margin-top: .3rem; }
+.correct { color: #164631; background: #e0f1e5; }
+.incorrect { color: #782b27; background: #fae7e4; }
+.next { margin-top: .85rem; }
+.final-score { font-size: 2.8rem; font-weight: 800; color: var(--green-dark); }
+.record { color: var(--green-dark); font-weight: 750; }
+.footer { border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; font-size: .9rem; }
